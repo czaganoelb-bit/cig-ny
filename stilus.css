@@ -1,0 +1,242 @@
+/* Közös alap */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background-color: #ededed;
+    color: #333;
+}
+
+/* HEADER */
+header {
+    background-color: #1f2933;
+    color: white;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    margin: 0;
+}
+
+nav {
+    margin-top: 10px;
+}
+
+nav a {
+    color: white;
+    margin-right: 15px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* FŐOLDAL PANEL */
+main.main-panel {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* AUTÓK OLDAL MAIN */
+main:not(.main-panel) {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* SZEKCIÓK */
+section {
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 5px;
+    background-color: #fff;
+}
+
+/* LISTÁK */
+ul {
+    padding-left: 20px;
+}
+
+/* AUTÓK OLDALSÁVOS LAYOUT */
+.car {
+    background-color: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 5px;
+    position: relative;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.car img {
+    width: 300px;
+    border-radius: 5px;
+}
+
+.car-info {
+    flex: 1;
+}
+
+/* KATEGÓRIA CÍMKE */
+.category {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 3px;
+    color: white;
+}
+
+.city { background-color: #3b82f6; }
+.family { background-color: #10b981; }
+.premium { background-color: #8b5cf6; }
+
+/* LEÍRÁS */
+.description {
+    font-size: 14px;
+    color: #555;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+/* ARÁK */
+.original-price {
+    text-decoration: line-through;
+    margin-right: 10px;
+}
+
+.discounted-price {
+    color: red;
+    font-weight: bold;
+}
+
+/* GOMB */
+button,
+.link-button {
+    padding: 8px 14px;
+    background-color: #1f2933;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover,
+.link-button:hover {
+    background-color: #374151;
+}
+
+/* SZŰRŐ GOMBOK */
+.filter-buttons {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.filter-btn {
+    background-color: #1f2933;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 8px 15px;
+    margin: 0 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    background-color: #e5e7eb;
+}
+
+.filter-btn.active {
+    background-color: #1f2933;
+    color: white;
+    border-color: #1f2933;
+}
+
+/* LÁBLÉC */
+footer {
+    background-color: #1f2933;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+}
+
+/* KATEGÓRIA CÍM */
+.category-title {
+    margin-top: 40px;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 5px;
+}
+
+/* MODAL - Fizetés */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 400px;
+    position: relative;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+}
+
+.modal-content label {
+    display: block;
+    margin: 10px 0 5px 0;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border-radius: 3px;
+    border: 1px solid #ccc;
+}
+
+.modal-content button {
+    width: 100%;
+    background-color: #1f2933;
+}
+
+.modal-content button:hover {
+    background-color: #374151;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: #333;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}

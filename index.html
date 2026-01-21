@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>rentAcar – Főoldal</title>
+    <link rel="stylesheet" href="stilus.css">
+    <style>
+        /* Teljes szélességű main panel */
+        main.main-panel {
+            max-width: 100%;       /* teljes szélesség */
+            margin: 0;             /* nincs középre igazítás */
+            padding: 20px 60px;    /* oldalsó padding */
+            background-color: #fff; /* fehér háttér */
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        /* Reszponzív padding kisebb képernyőn */
+        @media (max-width: 768px) {
+            main.main-panel {
+                padding: 20px 20px;
+            }
+        }
+
+        /* Általános szekció stílus */
+        section {
+            margin-bottom: 30px;
+            padding: 20px 25px;
+            line-height: 1.8;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        /* Szekció címek */
+        section h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            color: #1f2933;
+        }
+
+        /* Szöveg a szekcióban */
+        section p, section li {
+            font-size: 1.1em;
+            color: #333;
+        }
+
+        /* Lista stílus */
+        ul {
+            padding-left: 25px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1f2933;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+
+        /* Rólunk szöveg kiemelés */
+        .about-text {
+            background-color: #e5f1ff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="top"></div>
+
+<header>
+    <h1>rentAcar</h1>
+    <nav>
+        <a href="index.html">Főoldal</a>
+        <a href="autok.html">Autók</a>
+        <a href="#top">Tetejére</a>
+    </nav>
+</header>
+
+<main class="main-panel">
+    <section>
+        <h2>Rólunk</h2>
+        <div class="about-text">
+            Üdvözlünk a rentAcar oldalán!  
+            Küldetésünk, hogy az autóbérlés gyors, egyszerű és kényelmes legyen mindenki számára.  
+            Legyen szó városi közlekedésről, családi utazásról vagy üzleti útról, nálunk biztosan megtalálod az igényeidhez leginkább illő járművet.  
+            <br><br>
+            A céget Szőke Bálint és Czaga Noel alapította, barátságukból született a vállalkozás, amely a városi és prémium autók bérlésében kínál megbízható megoldásokat minden ügyfélnek.
+        </div>
+    </section>
+
+    <section>
+        <h2>Miért válassz minket?</h2>
+        <ul>
+            <li>Kedvező és átlátható árak</li>
+            <li>Megbízható, rendszeresen karbantartott járművek</li>
+            <li>Gyors és egyszerű bérlési folyamat</li>
+            <li>Rugalmas bérlési időtartamok</li>
+            <li>0–24 órás ügyfélszolgálat</li>
+            <li>Gyermekülés és extra felszerelések igény szerint</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Akciók</h2>
+        <p>
+            Jelenleg minden városi autónkat 10% kedvezménnyel bérelheted!  
+            Tökéletes választás hosszú hétvégékre, nyaralásokhoz vagy üzleti utakhoz.  
+            Érdemes rendszeresen visszalátogatni oldalunkra, mert akcióink folyamatosan megújulnak.
+        </p>
+    </section>
+
+    <section id="kapcsolat">
+        <h2>Kapcsolat</h2>
+        <p>Email: info@rentAcar.hu</p>
+        <p>Telefon: +36 30 123 3210</p>
+        <p>Cím: 1147 Budapest, Birka utca 14.</p>
+        <p>Nyitvatartás: Hétfőtől péntekig 12:00–18:00</p>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 rentAcar</p>
+</footer>
+
+</body>
+</html>

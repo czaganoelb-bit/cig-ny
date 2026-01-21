@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>rentAcar – Autók</title>
+    <link rel="stylesheet" href="stilus.css">
+    <style>
+        /* Modal stílus */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 2000; 
+            left: 0; top: 0; 
+            width: 100%; height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 80px auto; 
+            padding: 20px;
+            border: 1px solid #888;
+            width: 400px; 
+            border-radius: 5px;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover { color: black; }
+
+        .modal-content label { display:block; margin-top:10px; }
+        .modal-content input, .modal-content select { width: 100%; padding:6px; margin-top:4px; }
+        .modal-content button { margin-top: 15px; width: 100%; padding: 10px; background-color:#1f2933; color:white; border:none; border-radius:3px; cursor:pointer; }
+        .modal-content button:hover { background-color:#374151; }
+
+        .discounted-price { color:red; font-weight:bold; }
+
+        /* Kártya automatikus város kitöltéshez */
+        input[readonly] { background-color: #eee; }
+    </style>
+</head>
+<body>
+
+<div id="top"></div>
+
+<header>
+    <h1>Elérhető autók</h1>
+    <nav>
+        <a href="index.html">Főoldal</a>
+        <a href="autok.html">Autók</a>
+        <a href="#top">Tetejére</a>
+    </nav>
+</header>
+
+<main>
+    <!-- SZŰRŐ GOMBOK -->
+    <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">Összes</button>
+        <button class="filter-btn" data-filter="city">Városi</button>
+        <button class="filter-btn" data-filter="family">Családi</button>
+        <button class="filter-btn" data-filter="premium">Prémium</button>
+    </div>
+
+    <!-- VÁROSI AUTÓK -->
+    <h2 class="category-title">Városi autók</h2>
+
+    <div class="car" data-category="city">
+        <span class="category city">Városi</span>
+        <img src="kep1.jpg" alt="Opel Astra">
+        <div class="car-info">
+            <h3>Opel Astra</h3>
+            <p>Évjárat: 2018</p>
+            <p>Ár: <span class="original-price">10 000 Ft</span> <span class="discounted-price">9 000 Ft</span></p>
+            <p class="description-short">Kényelmes és takarékos városi autó. Ideális egyedül vagy párnak, kis csomagokkal...</p>
+            <p class="description-full">Kényelmes és takarékos városi autó. Ideális egyedül vagy párnak, kis csomagokkal, rövid és közepes távú utazásokhoz. Automata és manuális váltóval is elérhető...</p>
+            <button class="toggle-desc">Továbbiak</button>
+            <button class="rent-btn">Bérlés</button>
+        </div>
+    </div>
+
+    <div class="car" data-category="city">
+        <span class="category city">Városi</span>
+        <img src="kep2.jpg" alt="Ford Focus">
+        <div class="car-info">
+            <h3>Ford Focus</h3>
+            <p>Évjárat: 2019</p>
+            <p>Ár: <span class="original-price">12 000 Ft</span> <span class="discounted-price">10 800 Ft</span></p>
+            <p class="description-short">Modern városi autó, kényelmes ülésekkel és könnyű parkolhatósággal...</p>
+            <p class="description-full">Modern városi autó, kényelmes ülésekkel és könnyű parkolhatósággal, ideális rövid távokra és mindennapi használatra...</p>
+            <button class="toggle-desc">Továbbiak</button>
+            <button class="rent-btn">Bérlés</button>
+        </div>
+    </div>
+
+    <!-- CSALÁDI AUTÓK -->
+    <h2 class="category-title">Családi autók</h2>
+
+    <div class="car" data-category="family">
+        <span class="category family">Családi</span>
+        <img src="kep6.jpg" alt="Renault Megane">
+        <div class="car-info">
+            <h3>Renault Megane</h3>
+            <p>Évjárat: 2016</p>
+            <p>Ár: 9 000 Ft</p>
+            <p class="description-short">Sportos és kényelmes autó, városi és hosszú távú utakhoz...</p>
+            <p class="description-full">Sportos és kényelmes autó, jó felszereltséggel, stabil futóművel...</p>
+            <button class="toggle-desc">Továbbiak</button>
+            <button class="rent-btn">Bérlés</button>
+        </div>
+    </div>
+
+    <div class="car" data-category="family">
+        <span class="category family">Családi</span>
+        <img src="kep4.jpg" alt="Toyota Corolla">
+        <div class="car-info">
+            <h3>Toyota Corolla</h3>
+            <p>Évjárat: 2017</p>
+            <p>Ár: 11 000 Ft</p>
+            <p class="description-short">Megbízható és takarékos családi autó. Ideális városi és országúti utazásokra...</p>
+            <p class="description-full">Megbízható és takarékos családi autó, stabil futóművel, klímával és USB csatlakozással...</p>
+            <button class="toggle-desc">Továbbiak</button>
+            <button class="rent-btn">Bérlés</button>
+        </div>
+    </div>
+
+    <!-- PRÉMIUM AUTÓK -->
+    <h2 class="category-title">Prémium autók</h2>
+
+    <div class="car" data-category="premium">
+        <span class="category premium">Prémium</span>
+        <img src="kep5.jpg" alt="Skoda Octavia">
+        <div class="car-info">
+            <h3>Skoda Octavia</h3>
+            <p>Évjárat: 2020</p>
+            <p>Ár: 14 000 Ft</p>
+            <p class="description-short">Tágas belső tér, kényelmes hátsó ülések családok számára...</p>
+            <p class="description-full">Tágas belső tér, kényelmes hátsó ülések családok számára, ideális megoldás mindennapi használatra és hosszabb utazásokra...</p>
+            <button class="toggle-desc">Továbbiak</button>
+            <button class="rent-btn">Bérlés</button>
+        </div>
+    </div>
+
+    <div class="car" data-category="premium">
+        <span class="category premium">Prémium</span>
+        <img src="kep3.jpg" alt="Volkswagen Golf">
+        <div class="car-info">
+            <h3>Volkswagen Golf</h3>
+            <p>Évjárat: 2021</p>
+            <p>Ár: 15 000 Ft</p>
+            <p class="description-short">Modern, prémium autó, tágas belső térrel és extra kényelmi funkciókkal...</p>
+            <p class="description-full">Modern, prémium autó, elegáns megjelenésével és sportos vezethetőségével...</p>
+            <button class="toggle-desc">Továbbiak</button>
+            <button class="rent-btn">Bérlés</button>
+        </div>
+    </div>
+
+    <!-- Fizetés Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Fizetés</h2>
+            <form id="paymentForm">
+                <p>Autó: <span id="selectedCar"></span></p>
+
+                <label for="cardHolder">Kártyabirtokos neve:</label>
+                <input type="text" id="cardHolder" name="cardHolder" placeholder="Név a kártyán" required>
+
+                <label for="cardNumber">Bankkártya száma:</label>
+                <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" required>
+
+                <label for="expiry">Lejárat:</label>
+                <input type="text" id="expiry" name="expiry" placeholder="MM/ÉÉ" required>
+
+                <label for="cvv">CVV:</label>
+                <input type="text" id="cvv" name="cvv" placeholder="123" required>
+
+                <label for="zipcode">Irányítószám:</label>
+                <input type="text" id="zipcode" name="zipcode" placeholder="1147" required>
+
+                <label for="city">Város:</label>
+                <input type="text" id="city" name="city" value="Budapest" readonly>
+
+                <label for="address">Számlázási cím:</label>
+                <input type="text" id="address" name="address" placeholder="Utca, házszám" required>
+
+                <label for="region">Régió:</label>
+                <select id="region" name="region" required>
+                    <option value="budapest">Budapest</option>
+                    <option value="baranya">Baranya</option>
+                    <option value="pecs">Pécs</option>
+                    <option value="gyor">Győr</option>
+                    <option value="debrecen">Debrecen</option>
+                </select>
+
+                <button type="submit">Fizetés</button>
+            </form>
+            <p id="successMessage" style="display:none;color:green;margin-top:10px;">A bérlés sikeres!</p>
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 Renault</p>
+</footer>
+
+<script>
+    // Szűrő gombok
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cars = document.querySelectorAll('.car');
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.dataset.filter;
+            cars.forEach(car => {
+                car.style.display = (filter==='all'||car.dataset.category===filter)?'flex':'none';
+            });
+        });
+    });
+
+    // Továbbiak gombok
+    const toggleButtons = document.querySelectorAll('.toggle-desc');
+    toggleButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const fullDesc = btn.previousElementSibling;
+            const shortDesc = fullDesc.previousElementSibling;
+            if(fullDesc.style.display==='block'){
+                fullDesc.style.display='none'; shortDesc.style.display='block'; btn.textContent='Továbbiak';
+            } else {
+                fullDesc.style.display='block'; shortDesc.style.display='none'; btn.textContent='Kevesebb';
+            }
+        });
+    });
+    document.querySelectorAll('.description-full').forEach(d=>d.style.display='none');
+
+    // Fizetés modal
+    const modal = document.getElementById('paymentModal');
+    const rentButtons = document.querySelectorAll('.rent-btn');
+    const closeModal = document.querySelector('.close');
+    const selectedCarSpan = document.getElementById('selectedCar');
+    const paymentForm = document.getElementById('paymentForm');
+    const successMessage = document.getElementById('successMessage');
+    const zipcodeInput = document.getElementById('zipcode');
+    const cityInput = document.getElementById('city');
+
+    rentButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const carName = btn.closest('.car-info').querySelector('h3').textContent;
+            selectedCarSpan.textContent = carName;
+            modal.style.display = 'block';
+        });
+    });
+
+    closeModal.addEventListener('click', () => { modal.style.display='none'; successMessage.style.display='none'; paymentForm.reset(); });
+    window.addEventListener('click', (e)=>{ if(e.target===modal){ modal.style.display='none'; successMessage.style.display='none'; paymentForm.reset(); }});
+
+    // Submit
+    paymentForm.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        successMessage.style.display='block';
+        paymentForm.reset();
+    });
+
+    // Automatikus város kitöltés irányítószám alapján (csak Budapest)
+    zipcodeInput.addEventListener('input', () => {
+        if(zipcodeInput.value.startsWith('1147')) cityInput.value='Budapest';
+        else cityInput.value='';
+    });
+</script>
+
+</body>
+</html>
